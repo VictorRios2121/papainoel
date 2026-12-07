@@ -169,6 +169,8 @@
   }
 }
 
+#lovable-badge { display: none !important; }
+
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); }
 .landing-hero { background: var(--hero-gradient); }
