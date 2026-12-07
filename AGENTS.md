@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Landing page
+- All checkout CTAs use `BuyButton` with `CHECKOUT_URL` from src/lib/offer.ts — affiliate link must stay unmodified (no UTM appended) to protect affiliate tracking.
+- Meta Pixel lives in src/lib/meta-pixel.ts, activated by `VITE_META_PIXEL_ID`; CTA click fires InitiateCheckout, never Purchase (purchase only confirmable by Ticto).
