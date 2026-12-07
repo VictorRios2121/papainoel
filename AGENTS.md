@@ -31,7 +31,7 @@ use the editor.
 
 ## Landing page
 - All checkout CTAs use `BuyButton` with `CHECKOUT_URL` from src/lib/offer.ts — affiliate link must stay unmodified (no UTM appended) to protect affiliate tracking.
-- Meta Pixel lives in src/lib/meta-pixel.ts, activated by `VITE_META_PIXEL_ID`; CTA click fires InitiateCheckout, never Purchase (purchase only confirmable by Ticto).
+- Meta Pixel lives in src/lib/meta-pixel.ts, default ID in code, overridable by `VITE_META_PIXEL_ID`; CTA click fires InitiateCheckout, never Purchase (purchase only confirmable by Ticto).
 - Landing motion uses native observers in `use-landing-motion.ts`; reduced motion disables entrances and parallax to keep content readable without heavy libraries.
 - Responsive WebP asset pointers provide 640/1280 image sources; keep the first image eager and later images lazy to minimize mobile transfers.
 - The single mobile checkout bar appears only after the hero exits and when no inline checkout CTA is visible, preserving access without covering another CTA.

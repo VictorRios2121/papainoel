@@ -1,8 +1,8 @@
-// Meta Pixel. Set VITE_META_PIXEL_ID (public ID, not a secret) to activate; without it nothing loads.
+// Meta Pixel (public ID). VITE_META_PIXEL_ID overrides the default owner-provided ID.
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...args: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown };
 declare global { interface Window { fbq?: Fbq; _fbq?: Fbq } }
 
-export const META_PIXEL_ID = (import.meta.env["VITE_META_PIXEL_ID"] as string | undefined) ?? "";
+export const META_PIXEL_ID = (import.meta.env["VITE_META_PIXEL_ID"] as string | undefined) || "1497856795775201";
 let initialized = false;
 let viewedContent = false;
 

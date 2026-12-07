@@ -8,12 +8,11 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllEnvs(); delete window.fbq; delete window._fbq; });
 
 describe("Meta Pixel", () => {
-  it("does not load tracking without a real configured numeric ID", async () => {
+  it("falls back to the owner's Pixel ID when no override is set", async () => {
     vi.stubEnv("VITE_META_PIXEL_ID", "");
     const pixel = await import("@/lib/meta-pixel");
     pixel.initMetaPixel();
-    expect(window.fbq).toBeUndefined();
-    expect(document.querySelector('script[src*="connect.facebook.net"]')).toBeNull();
+    expect(window.fbq?.queue?.[0]).toEqual(["init", "1497856795775201"]);
   });
   it("queues PageView once, and forwards events after the runtime loads", async () => {
     // Test-only synthetic identifier, never configured in the app.
