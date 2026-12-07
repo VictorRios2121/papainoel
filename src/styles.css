@@ -76,11 +76,17 @@
   --color-gold-light: oklch(0.85 0.11 85);
   --color-xmas-red: oklch(0.48 0.16 22);
   --color-cream: oklch(0.96 0.015 85);
+  --shadow-checkout: var(--checkout-shadow);
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
 :root {
+  --checkout-shadow: 0 10px 30px -8px oklch(0.78 0.12 80 / 0.45);
+  --night-glow: oklch(0.3 0.09 265);
+  --night-surface: oklch(0.2 0.07 266);
+  --hero-gradient: radial-gradient(ellipse at top right, var(--night-glow), transparent 60%), linear-gradient(to bottom, var(--color-navy), var(--color-navy-deep));
+  --offer-gradient: radial-gradient(circle at top, var(--night-glow), var(--color-navy));
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
@@ -165,6 +171,58 @@
 
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); }
-@keyframes twinkle { 0%,100% { opacity: .15 } 50% { opacity: .9 } }
-.twinkle { animation: twinkle 4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .twinkle { animation: none; opacity: .5 } html { scroll-behavior: auto } }
+.landing-hero { background: var(--hero-gradient); }
+.product-section { background: linear-gradient(to bottom, transparent, var(--night-surface), transparent); }
+.offer-panel { background: var(--offer-gradient); }
+.landing { overflow-x: clip; }
+.landing section { scroll-margin-bottom: 100px; }
+.reveal-section { opacity: 0; transform: translateY(12px); transition: opacity 420ms ease, transform 420ms ease; }
+.reveal-section.is-revealed { opacity: 1; transform: none; }
+.reveal-section.is-revealed h2 { animation: title-enter 420ms ease both; }
+.reveal-section.is-revealed .grid > div { animation: title-enter 420ms ease both; }
+.reveal-section.is-revealed .grid > div:nth-child(2) { animation-delay: 40ms; }
+.reveal-section.is-revealed .grid > div:nth-child(3) { animation-delay: 80ms; }
+.reveal-section.is-revealed .grid > div:nth-child(4) { animation-delay: 120ms; }
+@keyframes title-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.buy-button { position: relative; overflow: hidden; text-align: center; }
+.buy-button::before { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, color-mix(in oklab, var(--color-cream) 28%, transparent) 50%, transparent 75%); transform: translateX(-120%); pointer-events: none; }
+.buy-button:focus-visible::before, .buy-button:hover::before { transform: translateX(120%); transition: transform 650ms ease; }
+.landing img { transition: transform 350ms ease, box-shadow 350ms ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .landing img:hover { transform: translateY(-3px); box-shadow: var(--checkout-shadow); } }
+.mobile-checkout { display: none; }
+@media (max-width: 639px) {
+  html { scroll-padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
+  .landing > section:not(.landing-hero) { padding-top: 36px; padding-bottom: 36px; }
+  .landing h2 { font-size: clamp(1.6rem, 6.5vw, 2rem); line-height: 1.2; }
+  .landing h3 { font-size: 1.1rem; }
+  .landing .hero-grid { padding: 18px 16px 28px; gap: 22px; }
+  .hero-grid > div:first-child > p:first-child { font-size: 0.92rem; }
+  .hero-grid > div:first-child > span { margin-top: 12px; font-size: 0.6rem; padding: 5px 10px; letter-spacing: 0.18em; }
+  .hero-grid h1 { margin-top: 12px; font-size: clamp(2rem, 8.4vw, 2.5rem); line-height: 1.08; }
+  .hero-grid h1 + p { margin-top: 12px; font-size: 0.9rem; line-height: 1.5; max-width: 28rem; }
+  .hero-grid .mt-7 { margin-top: 16px; }
+  .hero-grid .mt-6 { margin-top: 12px; gap: 8px; }
+  .hero-grid .text-sm.text-cream\/60 { font-size: 0.7rem; }
+  .price-line > span:last-child { font-size: 2.3rem; }
+  .price-line > span:first-child { font-size: 0.68rem; }
+  .landing .buy-button { font-size: 0.76rem; min-height: 54px; padding: 14px 18px; letter-spacing: 0.025em; }
+  .buy-button svg { flex-shrink: 0; width: 18px; }
+  .hero-image img { aspect-ratio: 16 / 9; border-radius: 18px; }
+  .hero-image > div { display: none; }
+  .landing section:not(.landing-hero) img { border-radius: 18px; }
+  .landing section > .mt-10, .landing section > div > .mt-10 { margin-top: 24px; }
+  .landing section > .grid { gap: 12px; }
+  .landing section > .grid > div, .landing section > .grid > li { padding: 20px; }
+  .landing .offer-panel { padding: 30px 20px; border-radius: 24px; }
+  .landing details { padding: 16px; }
+  .landing summary { font-size: 0.88rem; }
+  .landing footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-checkout:not([hidden]) { display: block; position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--color-navy-deep); border-top: 1px solid color-mix(in oklab, var(--color-gold) 30%, transparent); box-shadow: var(--checkout-shadow); animation: title-enter 200ms ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .landing *, .landing *::before { animation: none !important; transition: none !important; }
+  .reveal-section { opacity: 1; transform: none; }
+  .landing img:hover, .buy-button:hover, .buy-button:active { transform: none; }
+  .snow-field { transform: none !important; }
+}

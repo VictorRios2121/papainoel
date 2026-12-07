@@ -11,7 +11,7 @@ export function BuyButton({ children, className, size = "lg" }: { children: Reac
       data-testid="buy-button"
       onClick={() => trackEvent("InitiateCheckout", { content_name: PRODUCT_NAME, value: PRICE_VALUE, currency: "BRL" })}
       className={cn(
-        "inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-gold font-semibold uppercase tracking-wide text-navy shadow-[0_10px_30px_-8px_oklch(0.78_0.12_80/0.7)] transition-all hover:-translate-y-0.5 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
+        "buy-button inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-gold font-semibold uppercase tracking-wide text-navy shadow-checkout transition-all motion-safe:hover:-translate-y-0.5 active:scale-[0.98] hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
         size === "xl" ? "px-10 py-5 text-base sm:text-lg" : "px-8 py-4 text-sm sm:text-base",
         className,
       )}
