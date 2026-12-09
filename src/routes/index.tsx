@@ -32,11 +32,24 @@ const steps = [
   { n: "3", title: "Compartilhe com seu filho", text: "Aproveite a experiência das Cartinhas do Papai Noel juntos." },
 ];
 
+const includedItems = [
+  "40 páginas em PDF, prontas para imprimir em casa e personalizar",
+  "12 cartas da criança, com modelos guiados para preencher nome, idade, cidade, como se comportou no ano, o presente que mais deseja e um recado especial",
+  "Respostas do Papai Noel",
+  "Cartas especiais",
+  "Certificados",
+  "Selos do Polo Norte",
+  "Etiquetas para envelope",
+  "Espaço na cartinha para escrever o nome à mão",
+  "Entrega imediata após o pagamento, por download ou e-mail, pelo sistema da Ticto",
+  "Garantia de 7 dias",
+];
+
 const faqs = [
-  { q: "O produto é físico ou digital?", a: "É um produto digital. Não existe envio de produto físico pelos Correios." },
-  { q: "Como recebo o acesso após a compra?", a: "Após a confirmação do pagamento, siga as instruções de acesso fornecidas pelo produtor." },
-  { q: "Qual é o valor total?", a: `O preço é de ${FULL_PRICE_LABEL}` },
-  { q: "Posso comprar pelo celular?", a: "Sim. O checkout pode ser acessado pelo celular, permitindo realizar a compra diretamente pelo dispositivo." },
+  { q: "Como recebo o material?", a: "Produto digital em PDF, com acesso imediato após o pagamento, por download ou e-mail pelo sistema da Ticto. Sem entrega pelos Correios." },
+  { q: "Preciso imprimir?", a: "O material foi feito para imprimir em casa e personalizar à mão, incluindo o espaço para o nome da criança." },
+  { q: "Tem garantia?", a: "Sim, 7 dias." },
+  { q: "Qual o preço total?", a: "R$ 19,90 à vista ou 3x de R$ 7,10, mais taxa de serviço de R$ 2,49, total à vista de R$ 22,39." },
 ];
 
 function Index() {
@@ -81,6 +94,18 @@ function Index() {
             <img src={hero.url} srcSet={`${heroSmall.url} 640w, ${hero.url} 1280w`} sizes="(min-width: 1024px) 600px, calc(100vw - 32px)" decoding="async" alt="Envelopes e cartas do Papai Noel com selo de cera em uma noite de Natal com neve" width={1280} height={960} fetchPriority="high" className="relative aspect-[4/3] w-full rounded-3xl border border-gold/30 object-cover shadow-2xl" />
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <SectionLabel>O que você recebe</SectionLabel>
+        <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">Tudo para preparar suas <span className="text-gold">cartinhas de Natal.</span></h2>
+        <ul className="mt-8 grid gap-4 md:grid-cols-2">
+          {includedItems.map((item) => (
+            <li key={item} className="rounded-2xl border border-gold/20 bg-cream/[0.04] p-6 text-sm leading-relaxed text-cream/85">
+              <span aria-hidden className="mr-2 text-gold">✦</span>{item}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section ref={productRef} className="product-section px-5 py-16">
