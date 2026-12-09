@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { FULL_PRICE_LABEL } from "@/lib/offer";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -82,9 +83,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Cartinhas do Papai Noel — Especial de Natal" },
-      { name: "description", content: "Surpreenda seus filhos neste Natal com as Cartinhas do Papai Noel. Material digital por R$ 19,90." },
+      { name: "description", content: `Cartinhas do Papai Noel: material digital para o Natal em família. ${FULL_PRICE_LABEL}` },
       { property: "og:title", content: "Cartinhas do Papai Noel — Especial de Natal" },
-      { property: "og:description", content: "Um momento especial em família por apenas R$ 19,90." },
+      { property: "og:description", content: `Material digital para o Natal em família. ${FULL_PRICE_LABEL}` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
           ],

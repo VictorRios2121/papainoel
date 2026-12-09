@@ -35,3 +35,4 @@ use the editor.
 - Landing motion uses native observers in `use-landing-motion.ts`; reduced motion disables entrances and parallax to keep content readable without heavy libraries.
 - Responsive WebP asset pointers provide 640/1280 image sources; keep the first image eager and later images lazy to minimize mobile transfers.
 - The single mobile checkout bar appears only after the hero exits and when no inline checkout CTA is visible, preserving access without covering another CTA.
+- Render every visible price with the shared landing Price component and metadata with FULL_PRICE_LABEL from offer.ts, keeping the full commercial terms consistent without changing Pixel event values.
